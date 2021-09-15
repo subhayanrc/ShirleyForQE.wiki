@@ -26,13 +26,22 @@ Tests on both systems in PW/examples ran fine with no discrepancies.
 
 ### Step 2. Add corerepair directory
 
-$ mkdir corerepair 
+$ mkdir corerepair
+ 
 $ cd corerepair
+
 From the current Foundry git repo clone I copied over the Makefile and *.f90 contents of the latest Shirley/corerepair directory (branch called overlap).
 I needed to check the dependencies.
+
 $ cd .. (back to root directory of QE)
+
 $ install/makedeps.sh -addson corerepair ../Modules
+
 This creates a make.depend in the corerepair directory.
+
+Most of this code could remain the same. I updated the Makefile to reflect the current standard in QE for referring to modules and object files from other folders. The main edits were to addlocalproj_upf.f90 which needs to read and write UPF files. I re-used the read_upf routine from ../Modules and the only remaining write_upf_v1 routine from ../upftools. There is some complicated back and forth between different data representations of the UPF user-defined type but it works. I tested corevalence_position.x and valence_overlap.x and they seems to be working too. I don't have an input file to test valence_corepair.x which is for momentum matrix elements from an old optical absorption code.
+
+### Step 3. SHIRLEY
 
 
 
